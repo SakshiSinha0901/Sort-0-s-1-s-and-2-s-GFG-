@@ -1,0 +1,73 @@
+class Solution {
+  public:
+    void print(Node*&head){
+        Node *temp = head;
+        while(temp!=NULL){
+            cout<<temp->data<<endl;
+            temp = temp->next;
+        }
+    }
+    // insert function to be used for each LL
+    void insertAtTail(Node*&toMove, Node* &head, Node* &tail){
+        if(head == NULL && tail == NULL){
+            head= toMove;
+            tail= toMove;
+        }
+        else{
+            tail->next = toMove;
+            tail = toMove;
+        }
+    }
+    
+    //Making each seperate LinkedList
+    Node* segregate(Node* head) {
+        
+        Node *zerohead = NULL;
+        Node *zerotail = NULL;
+        Node *onehead = NULL;
+        Node *onetail = NULL;
+        Node *twohead = NULL;
+        Node *twotail = NULL;
+        
+        Node *temp = head;
+        while(temp!= NULL){
+            Node *toMove = temp;
+            temp = temp->next;
+            toMove->next = NULL;
+        
+            if(toMove->data == 0){
+                insertAtTail(toMove,zerohead, zerotail);
+            }
+            else if(toMove-> data == 1){
+                insertAtTail(toMove, onehead, onetail);
+            }
+            else{
+                insertAtTail(toMove, twohead, twotail);
+            }
+        }  
+        
+        
+        // Merging each LL 
+         
+        if(zerohead != NULL){
+            if(onehead != NULL){
+                zerotail->next = onehead;
+                onetail->next = twohead;
+            }
+            else{
+                zerotail->next = twohead;
+            }
+            return zerohead;
+        }
+        else{
+            if(onehead != NULL){
+                onetail->next = twohead;
+                return onehead;
+            }
+            else{
+                return twohead;
+            }
+        }
+    }
+    
+};
